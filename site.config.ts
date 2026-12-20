@@ -1,14 +1,15 @@
 import { defineSiteConfig } from 'valaxy'
 
 export default defineSiteConfig({
-  url: 'https://scunf.github.io/',
+  url: 'https://wusi321.dpdns.org/',
   lang: 'zh-CN',
-  title: 'SCuNF',
+  title: 'WUSI321',
+  subtitle: '机器人 · AI 工具 · 桌面应用',
   author: {
-    name: 'SCuNF',
+    name: 'WUSI321',
     avatar: '/aboutmy.jpg',
   },
-  description: 'SCuNF的小站',
+  description: 'WUSI321的小站',
   social: [
     {
       name: 'RSS',
@@ -24,7 +25,7 @@ export default defineSiteConfig({
     },
     {
       name: 'GitHub',
-      link: 'https://github.com/SCuNF',
+      link: 'https://github.com/wusi321',
       icon: 'i-ri-github-line',
       color: '#6e5494',
     },

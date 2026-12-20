@@ -1,7 +1,7 @@
 ---
 title: 个人作品集
 date: 2026-09-23 09:10:00
-updated: 2026-10-28 15:50:00
+updated: 2026-12-20 23:00:00
 categories: 个人文章
 tags:
   - 作品集
@@ -9,12 +9,16 @@ tags:
   - 强化学习
   - ROS 2
   - 嵌入式
-excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 Sim2Sim、16DOF go2w 轮足强化学习（梅花桩任务）、8DOF 双轮腿 RL、6DOF 全栈考核设计、Linux 包管理调度工具、电赛 H 题车载平衡滚球系统与逆向工程项目。
+  - AI 工具
+  - 桌面应用
+excerpt: 个人作品集：16DOF 四轮足全栈开源、强化学习与 Sim2Sim、AUPT、2026 电赛 H 题、ExamGuard，以及岛仔 Daozai、DSH 本地语音唤醒插件与 Orange Pi AI 运维台；附 GitHub 44 个公开仓库地图。
 ---
 
-机器人方向的开发者，工作覆盖**机械设计 / 电控 / 运动控制 / 强化学习 / 上位机与部署**这条完整链路。这是我的个人作品集，整理了我在机器人方向的主要工作。
+机器人 / 嵌入式方向的开发者，工作覆盖**机械设计 / 电控 / 运动控制 / 强化学习 / 上位机与部署**这条完整链路，也在持续做 AI 工具与桌面应用。这是我的个人作品集，整理了我在机器人、AI 工具与桌面应用方向的主要工作。
 
-作品集按时间与难度整理了 8 个项目：从**轮足机器人从机械到真机部署的全栈开源**，到**强化学习训练、Sim2Sim 验证与运动控制工程**，再到**全栈考核体系设计**、**Linux 系统工具**、**电赛完整作品**与**逆向工程**。每个项目都配有可直接访问的仓库、图纸或实物图、以及可复现的运行入口。
+作品集按时间与难度整理了 **11 个代表项目**：从**轮足机器人从机械到真机部署的全栈开源**，到**强化学习训练、Sim2Sim 验证与运动控制工程**，再到**全栈考核体系设计**、**Linux 系统工具**、**电赛完整作品**、**逆向工程**，以及 **Windows 桌面信息岛**、**DeepSeek Harness 本地语音唤醒插件**与 **Orange Pi AI 运维台**。每个项目都配有可直接访问的仓库、图纸或实物图、以及可复现的运行入口。
+
+GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文末附有完整的仓库地图；如果你只想看代码，可以直接前往 [github.com/wusi321](https://github.com/wusi321)。
 
 > 阅读建议：先看下方 30 秒速览表，再挑你关心的方向进入对应章节；每个章节都给出了**仓库跳转链接**。
 
@@ -29,7 +33,7 @@ excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 S
 | **技术方向** | 机器人系统 · 嵌入式开发 · 具身智能 |
 | **邮箱** | [19589917063@163.com](mailto:19589917063@163.com) |
 | **GitHub** | [github.com/wusi321](https://github.com/wusi321) |
-| **博客** | [scunf.github.io](https://scunf.github.io) |
+| **博客** | [wusi321.dpdns.org](https://wusi321.dpdns.org) |
 | **简历** | 如需简历，请[邮件联系本人获取](mailto:19589917063@163.com?subject=%E7%B4%A2%E5%8F%96%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86) |
 
 ---
@@ -46,6 +50,9 @@ excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 S
 | 6 | [多发行版包管理器调度工具](#project-6) | 独立开发 | Python、插件化架构、CLI | 一套命令统一 apt / pacman / dnf / snap | [wusi321/aupt](https://github.com/wusi321/aupt) |
 | 7 | [电赛 H 题车载平衡滚球系统](#project-7) | 独立开发 | MaixCAM、MSPM0G3507、Web Serial | 视觉 + 主控 + 计时器 + 双 Web 台全链路 | [wusi321/2026-H-TI](https://github.com/wusi321/2026-H-TI) |
 | 8 | [考试反作弊系统（逆向工程）](#project-8) | 独立开发 | PyInstaller 逆向、TCP/UDP、Win32 API | 从打包产物还原并重构完整双端系统 | [wusi321/ExamGuard](https://github.com/wusi321/ExamGuard) |
+| 9 | [岛仔 Daozai · Windows 桌面信息岛](#project-9) | 二次开发 | Rust、egui、Windows 媒体会话、本地语音唤醒 | 上游版本基础上新增 AI 对话页、语音唤醒与附件 | [wusi321/xiaotang-daozai](https://github.com/wusi321/xiaotang-daozai) |
+| 10 | [dsh-voice-wake · DSH 本地语音唤醒插件](#project-10) | 独立开发 | Python、KWS、SenseVoice、Silero VAD、DSH 插件 | 全本地离线语音输入，识别文字自动进入当前会话 | [wusi321/dsh-voice-wake](https://github.com/wusi321/dsh-voice-wake) |
+| 11 | [Orange Pi AI 运维台](#project-11) | 独立开发 | Python、串口/SSH、xterm.js、REST/SSE | 双链路、NPU/ROS2 诊断与 AI Agent 接口 | [wusi321/orangepi-ops-console](https://github.com/wusi321/orangepi-ops-console) |
 
 ---
 
@@ -340,6 +347,103 @@ excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 S
 
 ---
 
+<a id="project-9"></a>
+
+## 九、[岛仔 Daozai · Windows 桌面信息岛](https://github.com/wusi321/xiaotang-daozai)
+
+> 在 [Renly1994/xiaotang-daozai](https://github.com/Renly1994/xiaotang-daozai) 基础上继续开发 · Rust + egui · Windows 10 / 11
+
+**背景与问题**：我想要一个常驻桌面、随手可用的信息入口：看歌词、查日程、复制验证码、记待办，再顺手问 AI 一句，而不必在多个窗口之间切换。岛仔把刘海 / 胶囊形态的「小岛」停靠在屏幕顶部或侧边，收起时安静地待在边缘，鼠标靠近后再展开。
+
+**我在上游版本基础上做了什么**（二次开发）：
+
+- **AI 对话页**：接入 OpenAI 兼容接口（默认 DeepSeek，也支持 Kimi、OpenAI 或本机 Ollama / LM Studio）；支持流式回答、思考过程折叠、生成中可停止，会话只保存在内存；
+- **附件与路径**：支持拖入 / 粘贴文件路径和图片，默认只把路径交给模型，显式打开「读」开关后才按需读取内容；
+- **本地语音唤醒**：移植贾维斯语音栈，加入 KWS 声学唤醒门控、唤醒胶囊与回答后自动展开，并修复「回答完后连续追问失效」等问题；
+- **交互细节**：对话附件条点击移除与预览、离开小岛后卷折、完成 / 失败时吉祥物状态联动，以及 README 与第三方致谢整理。
+
+**上游已具备的能力**：音乐播放与歌词（Windows 媒体会话，兼容网易云、QQ 音乐、酷狗、汽水音乐）、微信 / QQ 未读提醒、邮件与验证码、日历（飞书 / 钉钉 / 企业微信 / iCloud / CalDAV 等）、待办与专注、文件置物架、剪贴板历史、AI 额度面板（Codex / Claude / Kimi / Grok / Gemini / ZCode / WorkBuddy / DeepSeek），以及多皮肤、三边停靠与多屏适配。
+
+**技术要点**：Rust + egui 构建，不依赖 Electron；API Key 只保存在 Windows 凭据管理器；AI 会话不落盘、不进日志；语音唤醒在本地完成 KWS / ASR。
+
+<div style="display:flex;gap:12px;justify-content:center;align-items:flex-start">
+  <img src="/images/portfolio/xiaotang-daozai-appearance.webp" alt="岛仔外观与皮肤" style="width:48%;max-width:48%;margin:0">
+  <img src="/images/portfolio/xiaotang-daozai-ai-chat.webp" alt="岛仔 AI 对话" style="width:48%;max-width:48%;margin:0">
+</div>
+<p align="center"><em>左：刘海 / 胶囊形态与多款皮肤；右：AI 对话页（流式回答与思考过程）</em></p>
+
+**仓库入口**：[https://github.com/wusi321/xiaotang-daozai](https://github.com/wusi321/xiaotang-daozai)
+
+---
+
+<a id="project-10"></a>
+
+## 十、[dsh-voice-wake · DeepSeek Harness 本地语音唤醒输入插件](https://github.com/wusi321/dsh-voice-wake)
+
+**背景与问题**：在 DeepSeek Harness（DSH）里连续对话时，手离开键盘后还想补一句需求。我希望语音输入不是「录音上传到云端再等识别」，而是唤醒词检测、切句、识别都在本机完成，识别出的文字自动进入当前会话。
+
+**我做了什么**（独立开发，Python / DSH Web 插件）：
+
+- **本地语音链路**：麦克风 16 kHz 单声道 → Silero VAD 切句 → KWS 关键词检测 → SenseVoiceSmall 本地识别；没听到唤醒词时只跑 KWS，不跑 ASR；
+- **两个唤醒词**：`deepseekharness` 与「大肥鱼」；唤醒后 15 秒内可以连续追问，不用重复喊唤醒词；
+- **可选声纹**：录三句话后只有本人的声音能触发命令，也可以随时「忘掉我的声音」；
+- **完整插件体验**：DSH 设置页里一键准备独立 venv、安装依赖、下载模型，带进度与日志；识别结果按队列送进当前会话，不打断正在生成的回答；
+- **隐私边界**：不调用第三方语音 API、不上传音频、不读取 API Key；模型与推理都在本机。
+
+**工程结构**：DSH Host 启动 `voice/wake.py`，Python 服务通过 stdout JSON 事件交给 Host；客户端轮询 `transcript` 并调用 `session.prompt(..., 'queue')` 发进当前会话。仓库内含架构文档、配置说明、故障排查与中英文界面。
+
+<p align="center">
+  <img src="/images/portfolio/dsh-voice-wake-settings.webp" alt="DSH 设置页中的语音唤醒插件" width="72%">
+</p>
+<p align="center"><em>DSH 设置 → 内置插件 → 语音唤醒：一键准备本地环境与模型</em></p>
+
+**仓库入口**：[https://github.com/wusi321/dsh-voice-wake](https://github.com/wusi321/dsh-voice-wake)
+
+---
+
+<a id="project-11"></a>
+
+## 十一、[Orange Pi AI Pro 8T · 本地 AI 运维台](https://github.com/wusi321/orangepi-ops-console)
+
+**背景与问题**：Orange Pi AI Pro 8T（Atlas 200I A2 / Ascend 310B4）平时要用 USB-TTL 串口和 SSH 分别操作：串口能进底层但交互不便，SSH 方便但 NPU、ROS2、WiFi、风扇等板端信息要另找入口。我希望把两条链路和板端状态放进同一个本地 Web 面板，同时给 AI Agent 留一套稳定的本地 API。
+
+**我做了什么**（独立开发）：
+
+- **双链路**：串口负责自动登录、只读巡检、命令队列与 WiFi；SSH 负责 xterm.js 原生 PTY 终端，支持多标签、Ctrl-C 与全屏程序；
+- **只读 / 管理员模式**：默认只读；管理员模式需确认，可执行完整命令、打开 SSH、设置 WiFi / 风扇 / 电源；切回只读会关闭 SSH 并恢复串口过滤；
+- **板端 AI 栈可见**：23 条固定只读巡检命令覆盖系统、CPU、内存、磁盘、网络、APT、NPU、软件栈、systemd 与开发工具；可查看 torch_npu、CANN、YOLOv5s OM 与 ROS2 Humble 的验证结果；
+- **外设与电源**：WiFi 通过 `nmcli` 扫描 / 连接，密码脱敏且不写入 bash history；PWM 风扇支持手动 / 自动与占空比设置；关机 / 重启需要二次确认；
+- **AI Agent 接口**：本地 REST + SSE，默认只读、危险操作需显式确认，方便自动化脚本或 Agent 接管；
+- **本地优先**：服务只绑定 `127.0.0.1`，不依赖云服务，不提交凭据。
+
+**技术要点**：后端是 Python 标准库 `ThreadingHTTPServer` + `pyserial` + `Paramiko`；前端为原生 HTML/CSS/JS 与本地打包的 xterm.js；没有构建步骤，巡检结果与串口日志写入本机 `data/` / `logs/`。
+
+<p align="center">
+  <img src="/images/portfolio/orangepi-ops-console-overview.webp" alt="Orange Pi AI 运维台总览" width="88%">
+</p>
+<p align="center"><em>控制台总览：板端状态、NPU / ROS2 诊断与只读 / 管理员模式切换</em></p>
+
+<p align="center">
+  <img src="/images/portfolio/orangepi-ops-console-terminal.webp" alt="Orange Pi AI 运维台串口命令台" width="88%">
+</p>
+<p align="center"><em>串口命令台：只读护栏、多标签、命令历史与 Ctrl-C 中断</em></p>
+
+**仓库入口**：[https://github.com/wusi321/orangepi-ops-console](https://github.com/wusi321/orangepi-ops-console)
+
+---
+
+<a id="github"></a>
+
+## GitHub 仓库地图
+
+我的公开仓库目前有 **44 个**（截至 2026-12-20，含 11 个 Fork），覆盖机器人、AI 工具、桌面应用与早期站点。下面的面板可以按分类筛选，并切换「只看原创」；Fork 仓库都保留了 `Fork` 标记与原作者信息。
+
+<GithubRepoBoard />
+
+> 仓库数据整理自 [github.com/wusi321](https://github.com/wusi321)；Star / 仓库数量会随 GitHub 变化，可在 GitHub 主页查看最新状态。
+
+---
+
 <a id="stack"></a>
 
 ## 技术栈总览
@@ -350,7 +454,9 @@ excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 S
 | **仿真与训练** | MuJoCo / MJCF、**MuJoCo-Warp**、**mjlab**、**PPO（RSL-RL 风格）**、课程与随机化设计、Sim2Sim 策略回放、W&B 实验记录 |
 | **控制与部署** | 强化学习策略真机部署（Sim2Real）、**ROS 2 + C++**（50 Hz 策略推理 + 200 Hz CAN 电机循环）、Nav2、TensorRT/ONNX、Jetson Orin Nano |
 | **嵌入式与电控** | STM32 / MSPM0G3507 / MaixCAM / ESP32、CAN、UART、I2C、SPI、IMU 与里程计接入、总线舵机、PID 与位置闭环 |
-| **软件工程** | Python（CLI 工具、插件化架构、打包与安装脚本）、C/C++、Linux 环境与部署、Git 分支与 PR 流程、Docker / CI |
+| **AI 与桌面应用** | 本地语音唤醒（KWS / SenseVoice / Silero VAD）、DSH 插件开发、OpenAI 兼容接口、Rust + egui、Windows 凭据管理器 |
+| **板端与运维** | Orange Pi AI Pro 8T / Ascend 310B4、CANN / torch_npu / ROS2 Humble、串口与 SSH 双链路、xterm.js、Paramiko / pyserial、REST + SSE |
+| **软件工程** | Python（CLI 工具、插件化架构、打包与安装脚本）、C/C++、Rust、Linux 环境与部署、Git 分支与 PR 流程、Docker / CI |
 | **其他** | 视觉测量与标定、Web 工具（Web Serial 调参台）、逆向工程（PyInstaller 解包与协议还原）、LaTeX 技术文档 |
 
 ---
@@ -359,8 +465,8 @@ excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 S
 
 ## 关于这份作品集
 
-- **贡献边界**：项目一（16DOF 轮足全开源）与项目二属于**团队开源成果**，我在其中的角色与具体职责已在对应章节明确标注；项目三至项目八为**我个人主导开发**。
-- **开源与署名**：上述仓库除团队项目外均采用 MIT 协议；引用第三方依赖、模型与素材时遵循其各自许可证。
+- **贡献边界**：项目一（16DOF 轮足全开源）与项目二属于**团队开源成果**，我在其中的角色与具体职责已在对应章节明确标注；项目三至项目八、项目十与项目十一为**我个人主导开发**；项目九（岛仔 Daozai）是在 Renly1994 开源版本上的**二次开发**，我的增量工作已在章节中单独列出。
+- **开源与署名**：各仓库以仓库内 LICENSE 为准（例如 dsh-voice-wake 与 orangepi-ops-console 为 Apache-2.0，xiaotang-daozai 沿用上游 MIT 协议）；Fork 仓库版权归原作者所有；引用第三方依赖、模型与素材时遵循其各自许可证。
 - **可验证性**：每个仓库都提供 README、目录说明与可运行入口（安装、训练、回放、构建），论文式结论不写、可复现路径必给。
 
 ---
@@ -370,6 +476,7 @@ excerpt: 个人作品集：16DOF 四轮足全栈开源、16DOF 强化学习与 S
 ## 联系我
 
 - **GitHub**：[github.com/wusi321](https://github.com/wusi321)
+- **博客**：[wusi321.dpdns.org](https://wusi321.dpdns.org)
 - **邮箱**：[19589917063@163.com](mailto:19589917063@163.com)
 - **简历**：如需简历，请[邮件联系本人获取](mailto:19589917063@163.com?subject=%E7%B4%A2%E5%8F%96%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86)
 - **QQ 开源交流群**：767195310（也欢迎在群里交流轮足机器人、强化学习与部署问题）

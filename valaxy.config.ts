@@ -17,9 +17,26 @@ export default defineValaxyConfig<UserThemeConfig>({
   theme: 'yun',
 
   themeConfig: {
+    type: 'nimbo',
+    colors: {
+      primary: '#2563eb',
+    },
     banner: {
       enable: true,
-      title: 'SCuNF',
+      title: 'WUSI321',
+      duration: 600,
+    },
+    say: {
+      enable: true,
+      api: '/say.json',
+      hitokoto: {
+        enable: false,
+        api: '',
+      },
+    },
+    fireworks: {
+      enable: true,
+      colors: ['#2563eb', '#7c3aed', '#ec4899', '#0ea5e9'],
     },
     nav: [
     { text: 'menu.posts', link: '/posts/', icon: 'i-ri-article-line' },
@@ -32,6 +49,12 @@ export default defineValaxyConfig<UserThemeConfig>({
   ],
 
     pages: [
+      {
+        name: '我的作品集',
+        url: '/posts/liucunfu-portfolio',
+        icon: 'i-ri-user-star-line',
+        color: '#8b5cf6',
+      },
       {
         name: '我的小伙伴们',
         url: '/links/',
@@ -61,7 +84,7 @@ export default defineValaxyConfig<UserThemeConfig>({
         animated: true,
         color: 'var(--va-c-primary)',
         url: 'https://github.com/wusi321',
-        title: 'wusi321',
+        title: 'WUSI321',
       },
       beian: {
         enable: true,

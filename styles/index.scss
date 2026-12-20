@@ -1,1 +1,331 @@
-// you can custom css here
+// WUSI321 站点级视觉增强
+// 说明：这里只做渐进增强，所有动效都尊重 prefers-reduced-motion。
+
+:root {
+  --wusi-accent: #2563eb;
+  --wusi-accent-2: #7c3aed;
+  --wusi-accent-3: #ec4899;
+  --wusi-radius: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+::selection {
+  background: rgb(37 99 235 / 22%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--wusi-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// ---------- 滚动条 ----------
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #60a5fa, #8b5cf6);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #2563eb, #7c3aed);
+    background-clip: padding-box;
+  }
+}
+
+// ---------- 首页 Banner ----------
+#yun-banner {
+  isolation: isolate;
+}
+
+#yun-banner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(59 130 246 / 16%), rgb(124 58 237 / 10%) 38%, transparent 68%);
+  filter: blur(6px);
+  transform: translate(-50%, -50%);
+  animation: wusi-banner-orb 10s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#yun-banner .char {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#yun-banner .char:hover {
+  transform: translateY(-5px) rotate(-3deg);
+}
+
+.say {
+  position: relative;
+  border-bottom: none;
+}
+
+.say::after {
+  content: '';
+  display: block;
+  width: 3.2rem;
+  height: 2px;
+  margin: 0.55rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wusi-accent), var(--wusi-accent-2) 55%, var(--wusi-accent-3));
+}
+
+.say-content {
+  letter-spacing: 0.02em;
+}
+
+@keyframes wusi-banner-orb {
+  from {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.75;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+// ---------- 文章正文 ----------
+.markdown-body {
+  scroll-margin-top: 5rem;
+}
+
+.markdown-body h2 {
+  position: relative;
+  margin-top: 3.2rem;
+  padding-bottom: 0.65rem;
+  scroll-margin-top: 5rem;
+  letter-spacing: 0.01em;
+}
+
+.markdown-body h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 4.4rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wusi-accent), var(--wusi-accent-2) 55%, var(--wusi-accent-3));
+}
+
+.markdown-body h3 {
+  margin-top: 2.1rem;
+  scroll-margin-top: 5rem;
+}
+
+.markdown-body h3::before {
+  content: '';
+  display: inline-block;
+  width: 0.34rem;
+  height: 0.9em;
+  margin-right: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--wusi-accent), var(--wusi-accent-2));
+  vertical-align: -0.08em;
+}
+
+.markdown-body a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.markdown-body a:hover {
+  color: var(--wusi-accent-2);
+}
+
+.markdown-body img {
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 14%);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.markdown-body img:not(.medium-zoom-image--opened):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgb(15 23 42 / 20%);
+}
+
+.markdown-body figure figcaption {
+  color: var(--va-c-text-2);
+}
+
+.markdown-body video {
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 16%);
+}
+
+.markdown-body hr {
+  height: 1px;
+  margin: 2.6rem 0;
+  border: none;
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, var(--va-c-divider), transparent);
+}
+
+.markdown-body blockquote {
+  position: relative;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--va-c-divider);
+  border-left: 3px solid var(--wusi-accent);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgb(37 99 235 / 7%), rgb(124 58 237 / 5%));
+}
+
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body .table-container {
+  margin: 1.25rem 0;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 6%);
+  overflow-x: auto;
+}
+
+.markdown-body .table-container table {
+  width: 100%;
+  margin: 0;
+}
+
+.markdown-body .table-container table thead th {
+  border: none;
+  border-bottom: 1px solid var(--va-c-divider);
+  background: linear-gradient(180deg, rgb(37 99 235 / 12%), rgb(124 58 237 / 8%));
+  font-weight: 700;
+}
+
+.markdown-body .table-container table td {
+  border: none;
+  border-bottom: 1px solid var(--va-c-divider);
+}
+
+.markdown-body .table-container table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-body .table-container table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.markdown-body .table-container table tbody tr:hover {
+  background-color: rgb(37 99 235 / 6%);
+}
+
+.markdown-body details {
+  margin: 1rem 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 14px;
+  background: var(--va-c-bg-soft);
+}
+
+.markdown-body details summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.markdown-body :not(pre) > code {
+  border-radius: 6px;
+  padding: 0.12em 0.35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yun-main .content {
+    animation: wusi-page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes wusi-reveal {
+      from {
+        opacity: 0.001;
+        translate: 0 18px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .markdown-body > h2,
+    .markdown-body > h3,
+    .markdown-body > .table-container,
+    .markdown-body > blockquote,
+    .markdown-body > details {
+      animation: wusi-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 22%;
+    }
+  }
+}
+
+@keyframes wusi-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 窄屏：作品集里的并排图片自动竖排，避免缩成一条
+@media (max-width: 639px) {
+  .markdown-body div[style*='display: flex'],
+  .markdown-body div[style*='display:flex'] {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .markdown-body div[style*='display: flex'] img,
+  .markdown-body div[style*='display:flex'] img {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,9 +1,39 @@
 <script lang="ts" setup>
 import { useScriptTag } from '@vueuse/core'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import YunFooter from 'valaxy-theme-yun/components/YunFooter.vue'
 
 // 引入不蒜子统计脚本
 useScriptTag('//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js')
+
+// 本站运行时间（替代未安装的 VCLiveTime 组件，避免页脚出现未解析组件）
+const since = new Date('2024-01-01T00:00:00+08:00').getTime()
+const liveDays = ref(0)
+const liveClock = ref('')
+let timer: ReturnType<typeof setInterval> | undefined
+
+function updateLiveTime() {
+  const diff = Math.max(0, Date.now() - since)
+  const totalSeconds = Math.floor(diff / 1000)
+  const days = Math.floor(totalSeconds / 86400)
+  const hours = Math.floor((totalSeconds % 86400) / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+  liveDays.value = days
+  liveClock.value = [hours, minutes, seconds]
+    .map(value => String(value).padStart(2, '0'))
+    .join(':')
+}
+
+onMounted(() => {
+  updateLiveTime()
+  timer = setInterval(updateLiveTime, 1000)
+})
+
+onBeforeUnmount(() => {
+  if (timer)
+    clearInterval(timer)
+})
 </script>
 
 <template>
@@ -20,12 +50,13 @@ useScriptTag('//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js')
       </span>
     </div>
 
-    <!-- 网站运行时间，start-time 请修改为你建站的日期 -->
-    <VCLiveTime mt="2" start-time="2024-01-01">
-      <template #live-time-before>
-        <span>本站已运行</span>
-      </template>
-    </VCLiveTime>
+    <!-- 网站运行时间 -->
+    <div class="live-time" mt="2">
+      <span>本站已运行</span>
+      <strong>{{ liveDays }}</strong>
+      <span>天</span>
+      <span class="live-clock">{{ liveClock || '--:--:--' }}</span>
+    </div>
   </YunFooter>
 </template>
 
@@ -37,5 +68,23 @@ useScriptTag('//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js')
   font-size: 0.8rem;
   margin-top: 0.5rem;
   opacity: 0.8;
+}
+
+.live-time {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.live-time strong {
+  color: var(--va-c-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-clock {
+  font-variant-numeric: tabular-nums;
 }
 </style>

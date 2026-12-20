@@ -12,12 +12,12 @@ projects:
         desc: 基于 Hexo 的个人博客，记录学习与生活
         textColor: white
         url: https://wusi321.github.io
-      - name: SCuNF
+      - name: WUSI321
         emoji: 📖
         color: '#0f3e69ff'
         desc: 基于 Valaxy 的个人博客，记录学习与生活
         textColor: white
-        url: https://scunf.github.io
+        url: https://wusi321.dpdns.org
 
   ai:
     title: AI 对话
