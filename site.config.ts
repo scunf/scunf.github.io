@@ -7,7 +7,11 @@ export default defineSiteConfig({
   subtitle: '机器人 · AI 工具 · 桌面应用',
   author: {
     name: 'WUSI321',
-    avatar: '/aboutmy.jpg',
+    avatar: '/wusi321-avatar.jpg',
+    status: {
+      emoji: '🤖',
+      message: '机器人 · AI 工具 · 桌面应用',
+    },
   },
   description: 'WUSI321的小站',
   social: [
