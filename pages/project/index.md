@@ -63,14 +63,14 @@ projects:
         desc: robocon 四足机器人
         textColor: white
         github: https://github.com/wusi321/robocon
-        url: /project/robocon/
+        url: /project/robocon
       - name: 16DOF 轮足仿真
         emoji: 🦿
         color: '#0891b2'
         desc: 基于 MuJoCo 和 mjlab 的轮足机器人强化学习与 Sim2Sim 工程。
         textColor: white
         github: https://github.com/wusi321/RC_Legged_Training_Simulation
-        url: /project/rc-legged-training-simulation/
+        url: /project/rc-legged-training-simulation
         lang: Python
         stars: 6
       - name: WheelLeg 全栈考核
@@ -79,7 +79,7 @@ projects:
         desc: 覆盖 CAD、ROS 2、控制器、MCU、CAN 和视觉的机器人综合工程。
         textColor: white
         github: https://github.com/wusi321/WheelLeg-FullStack-Challenge
-        url: /project/wheelleg-fullstack-challenge/
+        url: /project/wheelleg-fullstack-challenge
         lang: Python
         stars: 3
       - name: 2026 电赛 H 题
@@ -88,7 +88,7 @@ projects:
         desc: MaixCAM、MSPM0G3507 和 Web 调参台组成的车载平衡滚球系统。
         textColor: white
         github: https://github.com/wusi321/2026-H-TI
-        url: /project/2026-h-ti/
+        url: /project/2026-h-ti
         lang: C
         stars: 3
       - name: AEPD
@@ -97,7 +97,7 @@ projects:
         desc: 面向 AI Agent 的嵌入式 Linux、MCU 与硬件控制平台设计。
         textColor: white
         github: https://github.com/wusi321/AEPD
-        url: /project/aepd/
+        url: /project/aepd
         lang: Python
         stars: 1
       - name: Agent Robot Framework
@@ -106,7 +106,7 @@ projects:
         desc: Hermes Agent、Robot API 与 STM32 Runtime 组成的机器人中间件。
         textColor: white
         github: https://github.com/wusi321/AgentRobotFramework
-        url: /project/agent-robot-framework/
+        url: /project/agent-robot-framework
         lang: Python
       - name: Robot Hermes Skill
         emoji: 🐕
@@ -114,7 +114,7 @@ projects:
         desc: 面向 8DOF 四足机器人的分层 Skill 与实时控制框架。
         textColor: white
         github: https://github.com/wusi321/RobotHermesSkill
-        url: /project/robot-hermes-skill/
+        url: /project/robot-hermes-skill
         lang: Python
       - name: 软件杯目标检测
         emoji: 🎯
@@ -122,7 +122,7 @@ projects:
         desc: 基于 PP-YOLOE 的电池、电路板和火焰目标检测训练工程。
         textColor: white
         github: https://github.com/wusi321/ruanjianbei
-        url: /project/software-cup-object-detection/
+        url: /project/software-cup-object-detection
         lang: Python
         stars: 1
       - name: 软件杯火灾检测
@@ -131,7 +131,7 @@ projects:
         desc: 火灾检测数据清洗、标注转换、训练和推理分析工具集。
         textColor: white
         github: https://github.com/wusi321/ruanjianAB
-        url: /project/software-cup-fire-detection/
+        url: /project/software-cup-fire-detection
         lang: Python
       - name: Robot Viewer
         emoji: 🤖
@@ -139,7 +139,7 @@ projects:
         desc: 基于 Three.js 的机器人模型 3D 查看器，支持 URDF/Xacro/MJCF/USD 格式。
         textColor: white
         github: https://github.com/fan-ziqi/robot_viewer
-        url: /project/robot_viewer/
+        url: /project/robot_viewer
   tools:
     title: 工具与教程
     emoji: 🧰
@@ -150,7 +150,7 @@ projects:
         desc: 统一 Linux 包管理调度工具，自动识别发行版并选择最优包管理器。
         textColor: white
         github: https://github.com/wusi321/aupt
-        url: /project/aupt/
+        url: /project/aupt
         lang: Python
         stars: 1
       - name: wusiOS
@@ -159,7 +159,7 @@ projects:
         desc: 面向本地 CLI Agent 的任务编排、终端托管与验证控制平面。
         textColor: white
         github: https://github.com/wusi321/AgentOS
-        url: /project/agentos/
+        url: /project/agentos
         lang: TypeScript
       - name: Ollama 本地 Agent
         emoji: 🧠
@@ -167,7 +167,7 @@ projects:
         desc: 基于 Ollama 的本地对话、文件阅读、代码和图片分析实验。
         textColor: white
         github: https://github.com/wusi321/ollama_ai
-        url: /project/ollama-ai/
+        url: /project/ollama-ai
         lang: Python
       - name: ExamGuard
         emoji: 🛡️
@@ -175,21 +175,21 @@ projects:
         desc: 局域网考试监控系统的协议、客户端和逆向分析整理。
         textColor: white
         github: https://github.com/wusi321/ExamGuard
-        url: /project/examguard/
+        url: /project/examguard
       - name: SolidWorks 设计集
         emoji: 🧩
         color: '#0f766e'
         desc: SolidWorks 零件、装配体、3D 打印文件和自动化导出工具。
         textColor: white
         github: https://github.com/wusi321/myswwork
-        url: /project/solidworks-design-collection/
+        url: /project/solidworks-design-collection
       - name: Kali Tools
         emoji: 🔐
         color: '#1e293b'
         desc: Kali Linux 安全工具分类速查手册与 Codex skill。
         textColor: white
         github: https://github.com/wusi321/kali-tools
-        url: /project/kali-tools-reference/
+        url: /project/kali-tools-reference
       - name: 基于 Hexo 的个人博客搭建
         emoji: 🥘
         desc: 手把手教你搭建一个基于 Hexo 的个人博客
