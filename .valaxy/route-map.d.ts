@@ -131,6 +131,27 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/competition-selection-and-review': RouteRecordInfo<
+      '/posts/competition-selection-and-review',
+      '/posts/competition-selection-and-review',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/dsh-voice-wake-notes': RouteRecordInfo<
+      '/posts/dsh-voice-wake-notes',
+      '/posts/dsh-voice-wake-notes',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/examguard-reverse-engineering': RouteRecordInfo<
+      '/posts/examguard-reverse-engineering',
+      '/posts/examguard-reverse-engineering',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/hello-valaxy': RouteRecordInfo<
       '/posts/hello-valaxy',
       '/posts/hello-valaxy',
@@ -141,6 +162,13 @@ declare module 'vue-router/auto-routes' {
     '/posts/hexo-blog-guide': RouteRecordInfo<
       '/posts/hexo-blog-guide',
       '/posts/hexo-blog-guide',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/heyua-smart-agriculture': RouteRecordInfo<
+      '/posts/heyua-smart-agriculture',
+      '/posts/heyua-smart-agriculture',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -173,9 +201,37 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/orangepi-ops-console': RouteRecordInfo<
+      '/posts/orangepi-ops-console',
+      '/posts/orangepi-ops-console',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/static-first-blog': RouteRecordInfo<
+      '/posts/static-first-blog',
+      '/posts/static-first-blog',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/techcompetitionhub': RouteRecordInfo<
+      '/posts/techcompetitionhub',
+      '/posts/techcompetitionhub',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/ubuntu-ros-training': RouteRecordInfo<
       '/posts/ubuntu-ros-training',
       '/posts/ubuntu-ros-training',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/wheelleg-rl-stepstone-notes': RouteRecordInfo<
+      '/posts/wheelleg-rl-stepstone-notes',
+      '/posts/wheelleg-rl-stepstone-notes',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -416,6 +472,24 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/posts/competition-selection-and-review.md': {
+      routes:
+        | '/posts/competition-selection-and-review'
+      views:
+        | never
+    }
+    'pages/posts/dsh-voice-wake-notes.md': {
+      routes:
+        | '/posts/dsh-voice-wake-notes'
+      views:
+        | never
+    }
+    'pages/posts/examguard-reverse-engineering.md': {
+      routes:
+        | '/posts/examguard-reverse-engineering'
+      views:
+        | never
+    }
     'pages/posts/hello-valaxy.md': {
       routes:
         | '/posts/hello-valaxy'
@@ -425,6 +499,12 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/hexo-blog-guide.md': {
       routes:
         | '/posts/hexo-blog-guide'
+      views:
+        | never
+    }
+    'pages/posts/heyua-smart-agriculture.md': {
+      routes:
+        | '/posts/heyua-smart-agriculture'
       views:
         | never
     }
@@ -452,9 +532,33 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/posts/orangepi-ops-console.md': {
+      routes:
+        | '/posts/orangepi-ops-console'
+      views:
+        | never
+    }
+    'pages/posts/static-first-blog.md': {
+      routes:
+        | '/posts/static-first-blog'
+      views:
+        | never
+    }
+    'pages/posts/techcompetitionhub.md': {
+      routes:
+        | '/posts/techcompetitionhub'
+      views:
+        | never
+    }
     'pages/posts/ubuntu-ros-training.md': {
       routes:
         | '/posts/ubuntu-ros-training'
+      views:
+        | never
+    }
+    'pages/posts/wheelleg-rl-stepstone-notes.md': {
+      routes:
+        | '/posts/wheelleg-rl-stepstone-notes'
       views:
         | never
     }
