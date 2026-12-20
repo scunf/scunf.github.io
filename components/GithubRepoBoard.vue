@@ -1,33 +1,24 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import data from '../data/github-repos.json'
 
-interface Repo {
+interface PinnedRepo {
+  owner?: string
   name: string
   desc: string
   language: string | null
   stars: number
   forks: number
   isFork: boolean
-  upstream?: string
+  team?: boolean
+  role?: string
   category: string
-  updatedAt: string
-  featured?: boolean
   highlight?: string
+  url?: string
 }
 
-const repos = data.repos as Repo[]
-const owner = data.owner
-const generatedAt = data.generatedAt
-
-const categories = [
-  { key: 'all', label: '全部', emoji: '✨' },
-  { key: 'robotics', label: '机器人', emoji: '🦿' },
-  { key: 'ai', label: 'AI · Agent', emoji: '🧠' },
-  { key: 'desktop', label: '桌面应用', emoji: '🪟' },
-  { key: 'tools', label: '工具 · 系统', emoji: '🧰' },
-  { key: 'web', label: '站点', emoji: '🌐' },
-] as const
+const defaultOwner = data.owner
+const pinned = data.pinned as PinnedRepo[]
 
 const categoryMap: Record<string, { label: string; emoji: string; color: string }> = {
   robotics: { label: '机器人', emoji: '🦿', color: '#0ea5e9' },
@@ -48,30 +39,20 @@ const langColors: Record<string, string> = {
   Astro: '#ff5a03',
 }
 
-const active = ref<string>('all')
-const originalOnly = ref(false)
-
-const counts = computed<Record<string, number>>(() => {
-  const result: Record<string, number> = { all: repos.length }
-  for (const repo of repos)
-    result[repo.category] = (result[repo.category] || 0) + 1
-  return result
-})
-
 const stats = computed(() => ({
-  total: repos.length,
-  originals: repos.filter(repo => !repo.isFork).length,
-  forks: repos.filter(repo => repo.isFork).length,
-  stars: repos.reduce((sum, repo) => sum + repo.stars, 0),
+  total: pinned.length,
+  personal: pinned.filter(repo => !repo.team).length,
+  team: pinned.filter(repo => repo.team).length,
+  forks: pinned.filter(repo => repo.isFork).length,
 }))
 
-const filtered = computed(() => repos
-  .filter(repo => (active.value === 'all' || repo.category === active.value) && (!originalOnly.value || !repo.isFork))
-  .sort((a, b) =>
-    Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-    || b.stars - a.stars
-    || a.name.localeCompare(b.name),
-  ))
+function repoOwner(repo: PinnedRepo) {
+  return repo.owner || defaultOwner
+}
+
+function repoUrl(repo: PinnedRepo) {
+  return repo.url || `https://github.com/${repoOwner(repo)}/${repo.name}`
+}
 
 function languageColor(language: string | null) {
   return language ? langColors[language] || '#94a3b8' : '#94a3b8'
@@ -79,86 +60,88 @@ function languageColor(language: string | null) {
 </script>
 
 <template>
-  <section class="repo-board" aria-label="GitHub 仓库地图">
+  <section class="repo-board" aria-label="GitHub 置顶仓库">
     <div class="repo-board-stats">
       <div class="repo-stat">
         <span class="repo-stat-value">{{ stats.total }}</span>
-        <span class="repo-stat-label">公开仓库</span>
+        <span class="repo-stat-label">置顶仓库</span>
       </div>
       <div class="repo-stat">
-        <span class="repo-stat-value">{{ stats.originals }}</span>
-        <span class="repo-stat-label">原创仓库</span>
+        <span class="repo-stat-value">{{ stats.personal }}</span>
+        <span class="repo-stat-label">个人仓库</span>
+      </div>
+      <div class="repo-stat">
+        <span class="repo-stat-value">{{ stats.team }}</span>
+        <span class="repo-stat-label">战队项目</span>
       </div>
       <div class="repo-stat">
         <span class="repo-stat-value">{{ stats.forks }}</span>
         <span class="repo-stat-label">Fork 仓库</span>
       </div>
-      <div class="repo-stat">
-        <span class="repo-stat-value">{{ stats.stars }}</span>
-        <span class="repo-stat-label">累计 Star</span>
-      </div>
     </div>
 
-    <div class="repo-board-toolbar" aria-label="按分类筛选仓库">
-      <button
-        v-for="category in categories"
-        :key="category.key"
-        type="button"
-        class="repo-chip"
-        :class="{ active: active === category.key }"
-        @click="active = category.key"
-      >
-        <span aria-hidden="true">{{ category.emoji }}</span>
-        {{ category.label }}
-        <span class="repo-chip-count">{{ counts[category.key] || 0 }}</span>
-      </button>
-      <button
-        type="button"
-        class="repo-chip repo-chip-fork"
-        :class="{ active: originalOnly }"
-        @click="originalOnly = !originalOnly"
-      >
-        {{ originalOnly ? '✓ ' : '' }}只看原创
-      </button>
-    </div>
-
-    <TransitionGroup name="repo-list" tag="div" class="repo-grid">
+    <div class="repo-board-head">
+      <span class="repo-pin-badge">PINNED</span>
+      <span class="repo-board-head-text">按 GitHub 主页置顶顺序展示</span>
       <a
-        v-for="repo in filtered"
-        :key="repo.name"
-        :href="`https://github.com/${owner}/${repo.name}`"
+        class="repo-board-all"
+        href="https://github.com/wusi321?tab=repositories"
+        target="_blank"
+        rel="noopener"
+      >
+        查看全部仓库 ↗
+      </a>
+    </div>
+
+    <div class="repo-grid">
+      <a
+        v-for="(repo, index) in pinned"
+        :key="`${repoOwner(repo)}/${repo.name}`"
+        :href="repoUrl(repo)"
         target="_blank"
         rel="noopener"
         class="repo-card"
-        :style="{ '--repo-accent': categoryMap[repo.category]?.color || '#64748b' }"
+        :class="{ 'is-team': repo.team }"
+        :style="{
+          '--repo-accent': categoryMap[repo.category]?.color || '#64748b',
+          '--repo-index': index,
+        }"
       >
         <div class="repo-card-top">
+          <span class="repo-pin-index">{{ String(index + 1).padStart(2, '0') }}</span>
           <span class="repo-cat">
             <span aria-hidden="true">{{ categoryMap[repo.category]?.emoji }}</span>
             {{ categoryMap[repo.category]?.label }}
           </span>
-          <span
-            v-if="repo.isFork"
-            class="repo-fork"
-            :title="repo.upstream ? `Fork 自 ${repo.upstream}` : 'Fork 仓库'"
-          >Fork</span>
+          <span class="repo-badges">
+            <span v-if="repo.team" class="repo-team">战队项目</span>
+            <span v-if="repo.isFork" class="repo-fork" title="Fork 仓库">Fork</span>
+          </span>
         </div>
-        <h3 class="repo-name">{{ repo.name }}</h3>
+
+        <h3 class="repo-name">
+          <span class="repo-owner">{{ repoOwner(repo) }}/</span>{{ repo.name }}
+        </h3>
+
+        <p v-if="repo.role" class="repo-role">{{ repo.role }}</p>
+        <p v-if="repo.highlight" class="repo-highlight">{{ repo.highlight }}</p>
         <p class="repo-desc">{{ repo.desc || '暂无简介' }}</p>
+
         <div class="repo-card-bottom">
           <span class="repo-meta">
             <span v-if="repo.language" class="repo-lang">
               <i :style="{ backgroundColor: languageColor(repo.language) }" />{{ repo.language }}
             </span>
             <span v-if="repo.stars" class="repo-stars">★ {{ repo.stars }}</span>
+            <span v-if="repo.forks" class="repo-forks">{{ repo.forks }} Fork</span>
           </span>
           <span class="repo-arrow" aria-hidden="true">↗</span>
         </div>
       </a>
-    </TransitionGroup>
+    </div>
 
     <p class="repo-board-note">
-      当前展示 {{ filtered.length }} / {{ stats.total }} 个仓库 · 数据整理自 GitHub（{{ generatedAt }}）· Fork 仓库版权归原作者所有。
+      置顶顺序来自 GitHub 主页；第一个 zeitvex/RC_WheelLeg 为战队项目，我是开发者之一；Fork 仓库版权归原作者所有。
     </p>
   </section>
 </template>
@@ -212,53 +195,40 @@ function languageColor(language: string | null) {
   color: var(--repo-text-light);
 }
 
-.repo-board-toolbar {
+.repo-board-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
-.repo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--repo-border);
+.repo-pin-badge {
+  padding: 0.12rem 0.5rem;
   border-radius: 999px;
-  background: var(--repo-card-bg);
-  color: var(--va-c-text, inherit);
-  font-size: 0.8rem;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.repo-chip:hover {
-  transform: translateY(-2px);
-  border-color: rgb(59 130 246 / 45%);
-  box-shadow: 0 6px 16px rgb(59 130 246 / 12%);
-}
-
-.repo-chip.active {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   color: #fff;
-  border-color: transparent;
   background: linear-gradient(120deg, #2563eb, #7c3aed);
-  box-shadow: 0 8px 20px rgb(79 70 229 / 28%);
 }
 
-.repo-chip-count {
-  font-size: 0.68rem;
-  opacity: 0.75;
+.repo-board-head-text {
+  font-size: 0.75rem;
+  color: var(--repo-text-light);
 }
 
-.repo-chip-fork {
+.repo-board-all {
   margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--va-c-primary, #2563eb);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.repo-chip-fork.active {
-  background: linear-gradient(120deg, #0f766e, #0d9488);
-  box-shadow: 0 8px 20px rgb(13 148 136 / 24%);
+.repo-board-all:hover {
+  color: var(--wusi-accent-2, #7c3aed);
+  transform: translateX(2px);
 }
 
 .repo-grid {
@@ -273,13 +243,15 @@ function languageColor(language: string | null) {
   flex-direction: column;
   gap: 0.4rem;
   min-width: 0;
-  padding: 0.95rem 1rem;
+  padding: 0.95rem 1rem 0.95rem 1.15rem;
   border: 1px solid var(--repo-border);
   border-radius: 16px;
   background: var(--repo-card-bg);
   color: var(--va-c-text, inherit);
   text-decoration: none;
   overflow: hidden;
+  animation: repo-pin-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--repo-index, 0) * 55ms);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
@@ -306,11 +278,18 @@ function languageColor(language: string | null) {
   pointer-events: none;
 }
 
+.repo-card.is-team {
+  background:
+    linear-gradient(120deg, rgb(245 158 11 / 9%), rgb(124 58 237 / 7%)),
+    var(--repo-card-bg);
+  border-color: rgb(245 158 11 / 38%);
+}
+
 .repo-card:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--repo-accent) 45%, var(--repo-border));
   box-shadow: 0 14px 30px rgb(15 23 42 / 12%);
-  background: var(--repo-card-hover);
+  background-color: var(--repo-card-hover);
 }
 
 .repo-card:hover::after {
@@ -319,17 +298,46 @@ function languageColor(language: string | null) {
 
 .repo-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
+}
+
+.repo-pin-index {
+  font-family: var(--va-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--repo-accent);
+  opacity: 0.9;
 }
 
 .repo-cat {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   font-size: 0.7rem;
   color: var(--repo-text-light);
+}
+
+.repo-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.repo-team {
+  padding: 0.05rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #b45309;
+  background: rgb(245 158 11 / 16%);
+  border: 1px solid rgb(245 158 11 / 32%);
+}
+
+:global(.dark) .repo-team {
+  color: #fbbf24;
 }
 
 .repo-fork {
@@ -356,8 +364,41 @@ function languageColor(language: string | null) {
   word-break: break-word;
 }
 
+.repo-owner {
+  color: var(--repo-text-light);
+  font-weight: 500;
+}
+
 .repo-card:hover .repo-name {
   color: var(--va-c-primary, #2563eb);
+}
+
+.repo-role {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #b45309;
+  background: rgb(245 158 11 / 14%);
+}
+
+:global(.dark) .repo-role {
+  color: #fbbf24;
+}
+
+.repo-highlight {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--repo-accent);
+  background: color-mix(in srgb, var(--repo-accent) 12%, transparent);
 }
 
 .repo-desc {
@@ -366,7 +407,7 @@ function languageColor(language: string | null) {
   font-size: 0.8rem;
   line-height: 1.55;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -406,6 +447,10 @@ function languageColor(language: string | null) {
   font-weight: 600;
 }
 
+.repo-forks {
+  color: var(--repo-text-light);
+}
+
 .repo-arrow {
   font-size: 0.9rem;
   color: var(--va-c-primary, #2563eb);
@@ -421,25 +466,21 @@ function languageColor(language: string | null) {
 .repo-board-note {
   margin: 0.9rem 0 0;
   font-size: 0.72rem;
+  line-height: 1.6;
   color: var(--repo-text-light);
   text-align: center;
 }
 
-.repo-list-move,
-.repo-list-enter-active,
-.repo-list-leave-active {
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
+@keyframes repo-pin-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
 
-.repo-list-enter-from,
-.repo-list-leave-to {
-  opacity: 0;
-  transform: translateY(12px) scale(0.97);
-}
-
-.repo-list-leave-active {
-  position: absolute;
-  pointer-events: none;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (max-width: 767px) {
@@ -452,7 +493,7 @@ function languageColor(language: string | null) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .repo-chip-fork {
+  .repo-board-all {
     margin-left: 0;
   }
 
@@ -463,11 +504,9 @@ function languageColor(language: string | null) {
 
 @media (prefers-reduced-motion: reduce) {
   .repo-card,
-  .repo-chip,
-  .repo-arrow,
-  .repo-list-move,
-  .repo-list-enter-active,
-  .repo-list-leave-active {
+  .repo-board-all,
+  .repo-arrow {
+    animation: none !important;
     transition: none !important;
   }
 }

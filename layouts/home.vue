@@ -9,7 +9,7 @@ const isPage = computed(() => route.path.startsWith('/page'))
 
 <template>
   <ThemeHomeLayout>
-    <RouterView />
     <YunHomeShowcase v-if="!isPage" />
+    <RouterView />
   </ThemeHomeLayout>
 </template>

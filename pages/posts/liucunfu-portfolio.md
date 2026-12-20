@@ -11,14 +11,14 @@ tags:
   - 嵌入式
   - AI 工具
   - 桌面应用
-excerpt: 个人作品集：16DOF 四轮足全栈开源、强化学习与 Sim2Sim、AUPT、2026 电赛 H 题、ExamGuard，以及岛仔 Daozai、DSH 本地语音唤醒插件与 Orange Pi AI 运维台；附 GitHub 44 个公开仓库地图。
+excerpt: 个人作品集：16DOF 四轮足全栈开源、强化学习与 Sim2Sim、AUPT、2026 电赛 H 题、ExamGuard，以及岛仔 Daozai、DSH 本地语音唤醒插件与 Orange Pi AI 运维台；附 GitHub 主页置顶的 6 个代表仓库。
 ---
 
 机器人 / 嵌入式方向的开发者，工作覆盖**机械设计 / 电控 / 运动控制 / 强化学习 / 上位机与部署**这条完整链路，也在持续做 AI 工具与桌面应用。这是我的个人作品集，整理了我在机器人、AI 工具与桌面应用方向的主要工作。
 
 作品集按时间与难度整理了 **11 个代表项目**：从**轮足机器人从机械到真机部署的全栈开源**，到**强化学习训练、Sim2Sim 验证与运动控制工程**，再到**全栈考核体系设计**、**Linux 系统工具**、**电赛完整作品**、**逆向工程**，以及 **Windows 桌面信息岛**、**DeepSeek Harness 本地语音唤醒插件**与 **Orange Pi AI 运维台**。每个项目都配有可直接访问的仓库、图纸或实物图、以及可复现的运行入口。
 
-GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文末附有完整的仓库地图；如果你只想看代码，可以直接前往 [github.com/wusi321](https://github.com/wusi321)。
+GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文末只展示我 GitHub 主页置顶的 **6 个代表仓库**；如果你只想看代码，可以直接前往 [github.com/wusi321](https://github.com/wusi321)。
 
 > 阅读建议：先看下方 30 秒速览表，再挑你关心的方向进入对应章节；每个章节都给出了**仓库跳转链接**。
 
@@ -434,13 +434,13 @@ GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文�
 
 <a id="github"></a>
 
-## GitHub 仓库地图
+## GitHub 置顶仓库
 
-我的公开仓库目前有 **44 个**（截至 2026-12-20，含 11 个 Fork），覆盖机器人、AI 工具、桌面应用与早期站点。下面的面板可以按分类筛选，并切换「只看原创」；Fork 仓库都保留了 `Fork` 标记与原作者信息。
+下面只展示我 GitHub 主页置顶的 **6 个仓库**，顺序与 GitHub 主页一致。第一个 [zeitvex/RC_WheelLeg](https://github.com/zeitvex/RC_WheelLeg) 是我们战队的项目，**我是开发者之一**，并不是我个人名下的仓库；其余 5 个是我的个人项目，其中 Fork 仓库保留了原作者信息。完整 44 个公开仓库可在 [github.com/wusi321](https://github.com/wusi321) 查看。
 
 <GithubRepoBoard />
 
-> 仓库数据整理自 [github.com/wusi321](https://github.com/wusi321)；Star / 仓库数量会随 GitHub 变化，可在 GitHub 主页查看最新状态。
+> 置顶顺序与仓库数据整理自 [github.com/wusi321](https://github.com/wusi321)（2026-12-20）；Star 数会随 GitHub 变化，可在 GitHub 主页查看最新状态。
 
 ---
 

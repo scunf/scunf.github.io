@@ -1,6 +1,72 @@
 {
   "generatedAt": "2026-12-20",
   "owner": "wusi321",
+  "pinned": [
+    {
+      "owner": "zeitvex",
+      "name": "RC_WheelLeg",
+      "desc": "16DOF 四轮足机器人全栈开源：机械、硬件、固件、仿真、强化学习训练与真机部署。",
+      "language": "Python",
+      "stars": 169,
+      "forks": 12,
+      "isFork": false,
+      "team": true,
+      "role": "我是开发者之一",
+      "category": "robotics",
+      "highlight": "16DOF 轮足全栈开源",
+      "url": "https://github.com/zeitvex/RC_WheelLeg"
+    },
+    {
+      "name": "LocoWiki",
+      "desc": "机器人运控学习指南：赛题、知识库与论文学习资源。",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "category": "robotics",
+      "highlight": "机器人运控学习指南"
+    },
+    {
+      "name": "16DOF-WheelLeg-RL",
+      "desc": "16DOF 轮足强化学习工程（go2w 平台）：自研梅花桩课程、训练退化排障与 sim2real 感知接口。",
+      "language": "Python",
+      "stars": 4,
+      "forks": 4,
+      "isFork": false,
+      "category": "robotics",
+      "highlight": "梅花桩课程 + 273 维地形观测"
+    },
+    {
+      "name": "orangepi-ops-console",
+      "desc": "Orange Pi AI Pro 8T 本地 Web 运维台：串口 + SSH、NPU/ROS2 诊断、WiFi/PWM 风扇与 REST/SSE API。",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "isFork": false,
+      "category": "ai",
+      "highlight": "串口 + SSH + Agent API"
+    },
+    {
+      "name": "WheelLeg-FullStack-Challenge",
+      "desc": "6DOF 双轮腿全栈开发考核：12 个模块、150 分的可复现工程闭环。",
+      "language": "Python",
+      "stars": 3,
+      "forks": 0,
+      "isFork": false,
+      "category": "robotics",
+      "highlight": "150 分全栈考核体系"
+    },
+    {
+      "name": "xiaotang-daozai",
+      "desc": "岛仔 Daozai：Rust + egui 的 Windows 桌面信息岛；新增 AI 对话与本地语音唤醒。",
+      "language": "Rust",
+      "stars": 5,
+      "forks": 1,
+      "isFork": true,
+      "category": "desktop",
+      "highlight": "AI 对话 + 语音唤醒"
+    }
+  ],
   "repos": [
     {
       "name": "16DOF-WheelLeg-RL",
