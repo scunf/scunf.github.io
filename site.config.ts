@@ -95,6 +95,10 @@ export default defineSiteConfig({
     },
   ],
 
+  comment: {
+    enable: true,
+  },
+
   search: {
     enable: true,
   },
