@@ -40,3 +40,5 @@ GitHub 上维护 40+ 个公开仓库，作品集里整理了其中 12 个代表�
 ---
 
 本站基于 Valaxy + valaxy-theme-yun 主题构建，源码在 [scunf/scunf.github.io](https://github.com/scunf/scunf.github.io)。
+
+域名、后端和主题的支持方，以及本站的运行方式，见[关于本站](/about/site)。
