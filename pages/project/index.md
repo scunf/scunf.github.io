@@ -38,6 +38,16 @@ projects:
         lang: Python
         stars: 1
         featured: true
+      - name: DeepSeek Harness Linux 桌面端
+        emoji: 🐧
+        color: '#334155'
+        desc: 把 DeepSeek Harness 的完整桌面体验带到 Linux：AppImage 与 .deb 安装包，内置完整运行时与可复现构建。
+        textColor: white
+        github: https://github.com/wusi321/dsh_for_linux
+        url: /posts/liucunfu-portfolio#project-12
+        badge: NEW
+        lang: Shell · Electron
+        stars: 1
       - name: DSH 语音助手
         emoji: 🗣️
         color: '#7c3aed'
@@ -231,7 +241,7 @@ projects:
       - name: GitHub · wusi321
         emoji: 🐙
         color: '#24292f'
-        desc: 44 个公开仓库：机器人、AI 工具、桌面应用与早期站点。
+        desc: 45 个公开仓库：机器人、AI 工具、桌面应用与早期站点。
         textColor: white
         github: https://github.com/wusi321
         url: https://github.com/wusi321

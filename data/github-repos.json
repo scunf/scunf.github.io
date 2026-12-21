@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "owner": "wusi321",
   "pinned": [
     {
@@ -47,16 +47,6 @@
       "highlight": "串口 + SSH + Agent API"
     },
     {
-      "name": "WheelLeg-FullStack-Challenge",
-      "desc": "6DOF 双轮腿全栈开发考核：12 个模块、150 分的可复现工程闭环。",
-      "language": "Python",
-      "stars": 3,
-      "forks": 0,
-      "isFork": false,
-      "category": "robotics",
-      "highlight": "150 分全栈考核体系"
-    },
-    {
       "name": "xiaotang-daozai",
       "desc": "岛仔 Daozai：Rust + egui 的 Windows 桌面信息岛；新增 AI 对话与本地语音唤醒。",
       "language": "Rust",
@@ -65,9 +55,31 @@
       "isFork": true,
       "category": "desktop",
       "highlight": "AI 对话 + 语音唤醒"
+    },
+    {
+      "name": "dsh_for_linux",
+      "desc": "DeepSeek Harness 的 Linux 桌面端：AppImage / .deb 安装包、完整运行时与可复现构建。",
+      "language": "Shell",
+      "stars": 1,
+      "forks": 0,
+      "isFork": false,
+      "category": "ai",
+      "highlight": "AppImage + .deb · Linux 桌面端"
     }
   ],
   "repos": [
+    {
+      "name": "dsh_for_linux",
+      "desc": "DeepSeek Harness 的 Linux 桌面端：AppImage / .deb 安装包、完整运行时与可复现构建。",
+      "language": "Shell",
+      "stars": 1,
+      "forks": 0,
+      "isFork": false,
+      "category": "ai",
+      "updatedAt": "2026-12-21",
+      "featured": true,
+      "highlight": "AppImage + .deb · Linux 桌面端"
+    },
     {
       "name": "16DOF-WheelLeg-RL",
       "desc": "16DOF 轮足强化学习工程（go2w 平台）：自研梅花桩课程、训练退化排障与 sim2real 感知接口。",

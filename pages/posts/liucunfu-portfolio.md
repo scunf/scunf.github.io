@@ -1,7 +1,7 @@
 ---
 title: 个人作品集
 date: 2026-09-23 09:10:00
-updated: 2026-12-20 23:00:00
+updated: 2026-12-21 15:26:00
 categories: 个人文章
 tags:
   - 作品集
@@ -11,12 +11,12 @@ tags:
   - 嵌入式
   - AI 工具
   - 桌面应用
-excerpt: 个人作品集：16DOF 四轮足全栈开源、强化学习与 Sim2Sim、AUPT、2026 电赛 H 题、ExamGuard，以及岛仔 Daozai、DSH 本地语音唤醒插件与 Orange Pi AI 运维台；附 GitHub 主页置顶的 6 个代表仓库。
+excerpt: 个人作品集：16DOF 四轮足全栈开源、强化学习与 Sim2Sim、AUPT、2026 电赛 H 题、ExamGuard，以及岛仔 Daozai、DSH 本地语音唤醒插件、Orange Pi AI 运维台与 DSH Linux 桌面端；附 GitHub 主页置顶的 6 个代表仓库。
 ---
 
 机器人 / 嵌入式方向的开发者，工作覆盖**机械设计 / 电控 / 运动控制 / 强化学习 / 上位机与部署**这条完整链路，也在持续做 AI 工具与桌面应用。这是我的个人作品集，整理了我在机器人、AI 工具与桌面应用方向的主要工作。
 
-作品集按时间与难度整理了 **11 个代表项目**：从**轮足机器人从机械到真机部署的全栈开源**，到**强化学习训练、Sim2Sim 验证与运动控制工程**，再到**全栈考核体系设计**、**Linux 系统工具**、**电赛完整作品**、**逆向工程**，以及 **Windows 桌面信息岛**、**DeepSeek Harness 本地语音唤醒插件**与 **Orange Pi AI 运维台**。每个项目都配有可直接访问的仓库、图纸或实物图、以及可复现的运行入口。
+作品集按时间与难度整理了 **12 个代表项目**：从**轮足机器人从机械到真机部署的全栈开源**，到**强化学习训练、Sim2Sim 验证与运动控制工程**，再到**全栈考核体系设计**、**Linux 系统工具**、**电赛完整作品**、**逆向工程**，以及 **Windows 桌面信息岛**、**DeepSeek Harness 本地语音唤醒插件**、**Orange Pi AI 运维台**与 **DeepSeek Harness Linux 桌面端**。每个项目都配有可直接访问的仓库、图纸或实物图、以及可复现的运行入口。
 
 GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文末只展示我 GitHub 主页置顶的 **6 个代表仓库**；如果你只想看代码，可以直接前往 [github.com/wusi321](https://github.com/wusi321)。
 
@@ -53,6 +53,7 @@ GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文�
 | 9 | [岛仔 Daozai · Windows 桌面信息岛](#project-9) | 二次开发 | Rust、egui、Windows 媒体会话、本地语音唤醒 | 上游版本基础上新增 AI 对话页、语音唤醒与附件 | [wusi321/xiaotang-daozai](https://github.com/wusi321/xiaotang-daozai) |
 | 10 | [dsh-voice-wake · DSH 本地语音唤醒插件](#project-10) | 独立开发 | Python、KWS、SenseVoice、Silero VAD、DSH 插件 | 全本地离线语音输入，识别文字自动进入当前会话 | [wusi321/dsh-voice-wake](https://github.com/wusi321/dsh-voice-wake) |
 | 11 | [Orange Pi AI 运维台](#project-11) | 独立开发 | Python、串口/SSH、xterm.js、REST/SSE | 双链路、NPU/ROS2 诊断与 AI Agent 接口 | [wusi321/orangepi-ops-console](https://github.com/wusi321/orangepi-ops-console) |
+| 12 | [DeepSeek Harness · Linux 桌面端](#project-12) | 独立开发 | Electron、AppImage、.deb、Debian 依赖兼容 | AppImage / .deb 双格式，内置完整运行时与可复现构建 | [wusi321/dsh_for_linux](https://github.com/wusi321/dsh_for_linux) |
 
 ---
 
@@ -432,15 +433,43 @@ GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文�
 
 ---
 
+<a id="project-12"></a>
+
+## 十二、[DeepSeek Harness · Linux 桌面端（dsh_for_linux）](https://github.com/wusi321/dsh_for_linux)
+
+> 社区维护的 Linux 打包适配（非 DeepSeek 官方发布） · 基于官方 `dsh-v0.3.0-rc.4` · MIT
+
+**背景与问题**：我想把 DeepSeek Harness 的完整桌面体验带到 Linux：Electron 桌面壳、Web UI、内置 Node.js / Python / pnpm 与运行时依赖都在包内，用户不需要自己准备 Node.js、npm 或 pnpm。这项适配以官方 `dsh-v0.3.0-rc.4` 为基础，提供 AppImage 与 `.deb` 两种 x86_64 安装包。
+
+**我做了什么**：
+
+- **两种 Linux 打包格式**：桌面打包脚本支持 `--format appimage` 与 `--format deb`；AppImage 是单文件、免安装、可以放在任意目录或 U 盘运行，`.deb` 则提供应用菜单、图标、`dsh://` 注册与 `/usr/bin/dsh` 终端命令；
+- **Debian 元数据与依赖兼容**：包名 `deepseek-harness`、架构 `amd64`，处理 Debian / Ubuntu 在 t64 过渡前后的库名替代（如 `libgtk-3-0t64 | libgtk-3-0`、`libasound2t64 | libasound2` 等），移除过时的 `libappindicator3-1` 推荐依赖；
+- **桌面与 CLI 集成**：增加 `.desktop` 文件、hicolor 图标、桌面窗口类名（`StartupWMClass`）与 `dsh://` URL 方案；`.deb` 安装 `/usr/bin/dsh`，AppImage 使用包内 `resources/runtime/cli/bin/dsh`；
+- **可复现构建与验证**：固定官方版本、单一补丁（`dist/dsh-linux-packages.patch`）、`dist/SHA256SUMS`、构建与验证脚本；同时补齐 `--format deb` 解析、deb 元数据 / 依赖 / CLI 映射、环境变量传递和平台回归测试。
+
+**验证结果**（仓库 README 摘要）：源码构建 10 项 gate 通过；3 个测试文件、88 项通过；AppImage 结构检查通过，内置 CLI 返回 `0.3.0-rc.4`，Xvfb 中完成真实窗口加载；`.deb` 在 WSL Ubuntu 24.04 中完成 `dpkg -i`、`dsh --version`、`xdg-mime` 注册、GUI 加载与卸载清理，另有 Ubuntu 24.04 x86 的独立验收反馈。详细记录见 [docs/verification.md](https://github.com/wusi321/dsh_for_linux/blob/main/docs/verification.md)。
+
+**边界**：目前只支持 x86_64，尚未适配 arm64；安装包未签名，不接官方更新源；Debian 12/13、Ubuntu 22.04 目前只做了包索引级依赖核对；未覆盖 Wayland、GPU / 音频 / 麦克风、系统托盘等所有真实桌面环境。README 中的本地构建产物（AppImage 约 410 MB、`.deb` 约 344 MB）不提交到 Git，仓库保留 SHA256SUMS 与补丁。
+
+<p align="center">
+  <img src="/images/portfolio/dsh-for-linux-ubuntu2404.webp" alt="DeepSeek Harness Linux 桌面端在 Ubuntu 24.04 运行" width="86%">
+</p>
+<p align="center"><em>DeepSeek Harness Linux 桌面端（.deb，Ubuntu 24.04）：窗口加载与工作区界面</em></p>
+
+**仓库入口**：[https://github.com/wusi321/dsh_for_linux](https://github.com/wusi321/dsh_for_linux)
+
+---
+
 <a id="github"></a>
 
 ## GitHub 置顶仓库
 
-下面只展示我 GitHub 主页置顶的 **6 个仓库**，顺序与 GitHub 主页一致。第一个 [zeitvex/RC_WheelLeg](https://github.com/zeitvex/RC_WheelLeg) 是我们战队的项目，**我是开发者之一**，并不是我个人名下的仓库；其余 5 个是我的个人项目，其中 Fork 仓库保留了原作者信息。完整 44 个公开仓库可在 [github.com/wusi321](https://github.com/wusi321) 查看。
+下面只展示我 GitHub 主页置顶的 **6 个仓库**，顺序与 GitHub 主页一致。第一个 [zeitvex/RC_WheelLeg](https://github.com/zeitvex/RC_WheelLeg) 是我们战队的项目，**我是开发者之一**，并不是我个人名下的仓库；其余 5 个是我的个人项目，其中 Fork 仓库保留了原作者信息。完整 45 个公开仓库可在 [github.com/wusi321](https://github.com/wusi321) 查看。
 
 <GithubRepoBoard />
 
-> 置顶顺序与仓库数据整理自 [github.com/wusi321](https://github.com/wusi321)（2026-12-20）；Star 数会随 GitHub 变化，可在 GitHub 主页查看最新状态。
+> 置顶顺序与仓库数据整理自 [github.com/wusi321](https://github.com/wusi321)（2026-12-21）；Star 数会随 GitHub 变化，可在 GitHub 主页查看最新状态。
 
 ---
 
@@ -456,7 +485,8 @@ GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文�
 | **嵌入式与电控** | STM32 / MSPM0G3507 / MaixCAM / ESP32、CAN、UART、I2C、SPI、IMU 与里程计接入、总线舵机、PID 与位置闭环 |
 | **AI 与桌面应用** | 本地语音唤醒（KWS / SenseVoice / Silero VAD）、DSH 插件开发、OpenAI 兼容接口、Rust + egui、Windows 凭据管理器 |
 | **板端与运维** | Orange Pi AI Pro 8T / Ascend 310B4、CANN / torch_npu / ROS2 Humble、串口与 SSH 双链路、xterm.js、Paramiko / pyserial、REST + SSE |
-| **软件工程** | Python（CLI 工具、插件化架构、打包与安装脚本）、C/C++、Rust、Linux 环境与部署、Git 分支与 PR 流程、Docker / CI |
+| **Linux 桌面打包** | Electron 桌面壳、AppImage / .deb 打包、Debian 元数据与 t64 依赖兼容、.desktop / 图标 / dsh:// 注册、WSL2 构建与可复现验证 |
+| **软件工程** | Python（CLI 工具、插件化架构、打包与安装脚本）、C/C++、Rust、Linux 环境与部署、Shell、Git 分支与 PR 流程、Docker / CI |
 | **其他** | 视觉测量与标定、Web 工具（Web Serial 调参台）、逆向工程（PyInstaller 解包与协议还原）、LaTeX 技术文档 |
 
 ---
@@ -465,7 +495,7 @@ GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文�
 
 ## 关于这份作品集
 
-- **贡献边界**：项目一（16DOF 轮足全开源）与项目二属于**团队开源成果**，我在其中的角色与具体职责已在对应章节明确标注；项目三至项目八、项目十与项目十一为**我个人主导开发**；项目九（岛仔 Daozai）是在 Renly1994 开源版本上的**二次开发**，我的增量工作已在章节中单独列出。
+- **贡献边界**：项目一（16DOF 轮足全开源）与项目二属于**团队开源成果**，我在其中的角色与具体职责已在对应章节明确标注；项目三至项目八、项目十至项目十二为**我个人主导开发**；项目九（岛仔 Daozai）是在 Renly1994 开源版本上的**二次开发**，我的增量工作已在章节中单独列出。
 - **开源与署名**：各仓库以仓库内 LICENSE 为准（例如 dsh-voice-wake 与 orangepi-ops-console 为 Apache-2.0，xiaotang-daozai 沿用上游 MIT 协议）；Fork 仓库版权归原作者所有；引用第三方依赖、模型与素材时遵循其各自许可证。
 - **可验证性**：每个仓库都提供 README、目录说明与可运行入口（安装、训练、回放、构建），论文式结论不写、可复现路径必给。
 
@@ -481,4 +511,4 @@ GitHub 上目前有 **40+ 个公开仓库**（含 Fork 与衍生仓库），文�
 - **简历**：如需简历，请[邮件联系本人获取](mailto:19589917063@163.com?subject=%E7%B4%A2%E5%8F%96%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86)
 - **QQ 开源交流群**：767195310（也欢迎在群里交流轮足机器人、强化学习与部署问题）
 
-以上是我在机器人方向的主要工作，欢迎通过 GitHub、邮箱或交流群与我交流。
+以上是我在机器人、AI 工具与桌面应用方向的主要工作，欢迎通过 GitHub、邮箱或交流群与我交流。

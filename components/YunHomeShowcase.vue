@@ -42,7 +42,7 @@ const featured = computed(() =>
             <span class="showcase-title-sub">机器人 · AI 工具 · 桌面应用</span>
           </h2>
           <p class="showcase-lead">
-            从轮足机器人的机械、仿真与强化学习，到 DSH 插件、桌面信息岛与开发板运维台。
+            从轮足机器人的机械、仿真与强化学习，到 DSH 插件、Linux 桌面端、桌面信息岛与开发板运维台。
           </p>
         </div>
         <div class="showcase-actions">
@@ -57,7 +57,7 @@ const featured = computed(() =>
         </div>
       </header>
 
-      <div class="showcase-grid">
+      <div class="showcase-grid" :class="{ 'showcase-grid--many': featured.length > 8 }">
         <a
           v-for="(repo, index) in featured"
           :key="repo.name"
@@ -210,6 +210,12 @@ const featured = computed(() =>
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
+}
+
+@media (min-width: 1101px) {
+  .showcase-grid--many {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .showcase-card {

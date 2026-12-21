@@ -10,14 +10,14 @@ title: 关于我
 
 - **轮足机器人**：16DOF 轮足机器人的机械与电控、仿真、强化学习训练和真机部署；8DOF 双轮腿强化学习、Sim2Sim 与运动控制工程。
 - **嵌入式与板端工具**：STM32 / MSPM0 / MaixCAM / Linux 开发板，串口与 SSH 调试工具、Orange Pi AI Pro 8T 本地运维台。
-- **AI 工具与桌面应用**：DeepSeek Harness 本地语音唤醒插件、Windows 桌面信息岛「岛仔 Daozai」，以及本地 Agent 与效率工具。
+- **AI 工具与桌面应用**：DeepSeek Harness 本地语音唤醒插件、DeepSeek Harness Linux 桌面端、Windows 桌面信息岛「岛仔 Daozai」，以及本地 Agent 与效率工具。
 
 ## 技术栈
 
 - **仿真与训练**：MuJoCo / MJCF、mjlab、PPO、Sim2Sim / Sim2Real
 - **机器人与控制**：ROS 2、URDF / Xacro、Nav2、CAN、PID
 - **嵌入式**：STM32、MSPM0G3507、MaixCAM、ESP32、Linux
-- **软件工程**：Python、C / C++、Rust、TypeScript、Git / CI
+- **软件工程**：Python、C / C++、Rust、TypeScript、Shell、Electron、Linux 打包、Git / CI
 
 ## 作品与链接
 
@@ -25,7 +25,7 @@ title: 关于我
 - [项目列表](/project)
 - [GitHub · wusi321](https://github.com/wusi321)
 
-GitHub 上维护 40+ 个公开仓库，作品集里整理了其中 11 个代表项目；如果你对轮足机器人、强化学习部署或本地 AI 工具感兴趣，欢迎通过 GitHub、邮箱或交流群交流。
+GitHub 上维护 40+ 个公开仓库，作品集里整理了其中 12 个代表项目；如果你对轮足机器人、强化学习部署或本地 AI 工具感兴趣，欢迎通过 GitHub、邮箱或交流群交流。
 
 ## 联系我
 
