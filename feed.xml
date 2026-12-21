@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>WUSI321</title>
+        <link>https://wusi321.dpdns.org/</link>
+        <description>WUSI321的小站</description>
+        <lastBuildDate>Mon, 21 Dec 2026 16:39:22 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <image>
+            <title>WUSI321</title>
+            <url>https://wusi321.dpdns.org/wusi321-avatar.jpg</url>
+            <link>https://wusi321.dpdns.org/</link>
+        </image>
+        <copyright>CC BY-NC-SA 4.0 2026 © WUSI321</copyright>
+        <atom:link href="https://wusi321.dpdns.org/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[TechCompetitionHub：把“参加什么竞赛”变成一份可执行的成长路线]]></title>
+            <link>https://wusi321.dpdns.org/posts/techcompetitionhub</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/techcompetitionhub</guid>
+            <pubDate>Mon, 21 Dec 2026 00:10:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>大学里关于“要不要参加竞赛、参加哪一个”的讨论，经常停留在两种回答：一种是“这个比赛含金量高”，另一种是“先参加再说”。但这两种回答都没有解决更具体的问题：**这个比赛到底比什么、我需要先会什么、我</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/techcompetitionhub" target="_blank">https://wusi321.dpdns.org/posts/techcompetitionhub</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[禾语：用 9 个页面跑通“环境监测 → 灌溉决策 → 设备执行 → 数据分析”]]></title>
+            <link>https://wusi321.dpdns.org/posts/heyua-smart-agriculture</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/heyua-smart-agriculture</guid>
+            <pubDate>Mon, 21 Dec 2026 00:08:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>这是《物联网 Web 开发技术》的期末作品：<a href="https://wulianwangiot.github.io/">禾语 · 智慧农业环境监测与灌溉决策平台</a>。我们没有把它做成“几张展示图 + 一个假</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/heyua-smart-agriculture" target="_blank">https://wusi321.dpdns.org/posts/heyua-smart-agriculture</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[大学生科技竞赛怎么选、怎么做、怎么复盘]]></title>
+            <link>https://wusi321.dpdns.org/posts/competition-selection-and-review</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/competition-selection-and-review</guid>
+            <pubDate>Mon, 21 Dec 2026 00:06:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>竞赛经历真正能留下来的，通常不是奖状本身，而是三样东西：<strong>一个能讲清楚的问题，一套能复现的方案，以及一份能说明你贡献的材料。</strong> 下面是我按这个目标整理的一套方法。</p>
+<h2>一、先明确目标，再选比</h2>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/competition-selection-and-review" target="_blank">https://wusi321.dpdns.org/posts/competition-selection-and-review</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[给 DeepSeek Harness 加一双耳朵：本地语音唤醒插件 dsh-voice-wake]]></title>
+            <link>https://wusi321.dpdns.org/posts/dsh-voice-wake-notes</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/dsh-voice-wake-notes</guid>
+            <pubDate>Mon, 21 Dec 2026 00:04:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>在 DSH 里跑长任务时，手离开键盘之后想补一句“把这个文件也带上”或者“先停一下”，往往还得切回窗口打字。我想要的不是又一个云端语音助手，而是一个在 Windows 上、完全本地运行的语音输入层：</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/dsh-voice-wake-notes" target="_blank">https://wusi321.dpdns.org/posts/dsh-voice-wake-notes</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[梅花桩、显存与奖励退化：16DOF 轮足强化学习的几个坑]]></title>
+            <link>https://wusi321.dpdns.org/posts/wheelleg-rl-stepstone-notes</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/wheelleg-rl-stepstone-notes</guid>
+            <pubDate>Mon, 21 Dec 2026 00:02:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>16DOF 轮足强化学习项目里，我把原来的自研轮足训练链路移植到 Unitree go2w（12 个腿关节 + 4 个驱动轮），并新写了一个梅花桩任务 <code>Robot-StepStone-v0</code>。算法</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/wheelleg-rl-stepstone-notes" target="_blank">https://wusi321.dpdns.org/posts/wheelleg-rl-stepstone-notes</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[把串口、SSH 与 Agent API 放进一个本地面板：Orange Pi 运维台]]></title>
+            <link>https://wusi321.dpdns.org/posts/orangepi-ops-console</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/orangepi-ops-console</guid>
+            <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>Orange Pi AI Pro 8T（Atlas 200I A2 / Ascend 310B4）平时要用 USB-TTL 串口和 SSH 分别操作：串口能进底层，但交互不便；SSH 方便，但 NP</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/orangepi-ops-console" target="_blank">https://wusi321.dpdns.org/posts/orangepi-ops-console</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[从 PyInstaller 产物还原一个双端系统：ExamGuard 逆向笔记]]></title>
+            <link>https://wusi321.dpdns.org/posts/examguard-reverse-engineering</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/examguard-reverse-engineering</guid>
+            <pubDate>Sun, 20 Dec 2026 23:58:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>ExamGuard 的起点是一份打包过的 <code>StudentApp.exe</code>。目标不是“破解一个软件”，而是学习一个真实桌面程序的结构：它如何发现服务端、如何通信、如何上报进程和窗口、如何把文件传过去</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/examguard-reverse-engineering" target="_blank">https://wusi321.dpdns.org/posts/examguard-reverse-engineering</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[静态优先：从 Hexo 到 Valaxy 的个人站点实践]]></title>
+            <link>https://wusi321.dpdns.org/posts/static-first-blog</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/static-first-blog</guid>
+            <pubDate>Sun, 20 Dec 2026 23:56:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>我的个人网站最早是 Hexo 搭的“半杯凉白开”，后来迁到 Valaxy + valaxy-theme-yun。最近把站点绑定了自定义域名 [<a href="http://wusi321.dpdns.org">wusi321.dpdns.org</a>](<a href="https://w">https://w</a></p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/static-first-blog" target="_blank">https://wusi321.dpdns.org/posts/static-first-blog</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[个人作品集]]></title>
+            <link>https://wusi321.dpdns.org/posts/liucunfu-portfolio</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/liucunfu-portfolio</guid>
+            <pubDate>Wed, 23 Sep 2026 09:10:00 GMT</pubDate>
+            <content:encoded><![CDATA[<p>机器人 / 嵌入式方向的开发者，工作覆盖<strong>机械设计 / 电控 / 运动控制 / 强化学习 / 上位机与部署</strong>这条完整链路，也在持续做 AI 工具与桌面应用。这是我的个人作品集，整理了我在机器人、</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/liucunfu-portfolio" target="_blank">https://wusi321.dpdns.org/posts/liucunfu-portfolio</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[aupt包管理器]]></title>
+            <link>https://wusi321.dpdns.org/posts/aupt-package-manager</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/aupt-package-manager</guid>
+            <pubDate>Sun, 17 May 2026 17:13:21 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>什么是 AUPT？</h2>
+<p>AUPT（Advanced Unified Package Tool）是一个统一的 Linux 包管理调度工具。它的核心目标是：</p>
+<blockquote>
+<p>**统一命令入口 + 自动识别发行</p>
+</blockquote>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/aupt-package-manager" target="_blank">https://wusi321.dpdns.org/posts/aupt-package-manager</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[第一篇文章]]></title>
+            <link>https://wusi321.dpdns.org/posts/newbowl</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/newbowl</guid>
+            <pubDate>Sun, 08 Mar 2026 00:00:00 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>文章</h2>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/newbowl" target="_blank">https://wusi321.dpdns.org/posts/newbowl</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[第二次培训]]></title>
+            <link>https://wusi321.dpdns.org/posts/ubuntu-ros-training</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/ubuntu-ros-training</guid>
+            <pubDate>Tue, 27 Jan 2026 12:40:18 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>第二次寒假培训</h2>
+<hr>
+<h3>目录</h3>
+<ul>
+<li><a href="#%E7%9B%AE%E5%BD%95">目录</a></li>
+<li><a href="#%E5%89%8D%E8%A8%80">前言</a></li>
+<li><a href="#%E9%9C%80%E8%A6%81%E4%BA%86%E8%A7%A3%E7%9A%84%E6%A6%82%E5%BF%B5">一些需要了解的概念</a></li>
+<li><a href="#ubuntu">Ubuntu</a></li>
+<li>[ros](</li>
+</ul>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/ubuntu-ros-training" target="_blank">https://wusi321.dpdns.org/posts/ubuntu-ros-training</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[个人博客]]></title>
+            <link>https://wusi321.dpdns.org/posts/hexo-blog-guide</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/hexo-blog-guide</guid>
+            <pubDate>Fri, 16 Jan 2026 16:27:17 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>基于 <strong>HEXO</strong> 的个人博客搭建教程</h2>
+<h3>目录</h3>
+<ul>
+<li><a href="#%E7%9B%AE%E5%BD%95">目录</a></li>
+<li><a href="#%E5%8F%82%E8%80%83%E6%96%87%E7%AB%A0">参考文章</a></li>
+<li><a href="#%E5%8F%8B%E6%83%85%E9%93%BE%E6%8E%A5">友情链接</a></li>
+<li><a href="#%E5%9F%BA%E7%A1%80%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE">基础环境配置</a></li>
+<li>[</li>
+</ul>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/hexo-blog-guide" target="_blank">https://wusi321.dpdns.org/posts/hexo-blog-guide</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[基于ollama的本地AIAgent]]></title>
+            <link>https://wusi321.dpdns.org/posts/local-ai-agent-with-ollama</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/local-ai-agent-with-ollama</guid>
+            <pubDate>Tue, 06 Jan 2026 02:00:24 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>基于Ollama的本地Agent</h2>
+<hr>
+<p>一直觉得<strong>Trae, Cursor, Claude</strong>等软件非常不错,但是又想搞个本地的,调用本地部署的模型无限用,我看到了Ollama,以及py</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/local-ai-agent-with-ollama" target="_blank">https://wusi321.dpdns.org/posts/local-ai-agent-with-ollama</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[markdown]]></title>
+            <link>https://wusi321.dpdns.org/posts/markdown-guide</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/markdown-guide</guid>
+            <pubDate>Mon, 05 Jan 2026 01:22:33 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>下面是在 Astro 中编写 Markdown 内容时，可以使用的一些基本 Markdown 语法示例。</h2>
+<h2>标题</h2>
+<p>你应该避免在 Markdown 正文中重复创建文章标题，因为文章标题会</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/markdown-guide" target="_blank">https://wusi321.dpdns.org/posts/markdown-guide</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+        <item>
+            <title><![CDATA[Hello, Valaxy!]]></title>
+            <link>https://wusi321.dpdns.org/posts/hello-valaxy</link>
+            <guid isPermaLink="false">https://wusi321.dpdns.org/posts/hello-valaxy</guid>
+            <pubDate>Fri, 01 Apr 2022 00:00:00 GMT</pubDate>
+            <content:encoded><![CDATA[<h2>Valaxy</h2>
+<p>Next Generation Static Blog Framework.</p>
+<p>Write your first post!</p>
+<h2>Usage</h2>
+<p>Modify `valaxy</p>
+<br/><p>访问 <a href="https://wusi321.dpdns.org/posts/hello-valaxy" target="_blank">https://wusi321.dpdns.org/posts/hello-valaxy</a> 阅读全文。</p>]]></content:encoded>
+            <author>i@valaxy.site (WUSI321)</author>
+        </item>
+    </channel>
+</rss>

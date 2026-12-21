@@ -1,0 +1,1 @@
+import"./chunks/vue-i18n.B5q7e0vJ.js";import{a,u as r,d as t}from"./chunks/vue-router.DAssILbs.js";import{B as s,a3 as n,ac as c,aa as p}from"./framework.xJ-eGtqN.js";const u=s({__name:"[...path]",setup(i){const o=a(),e=r();return n(()=>{e.path!=="/"&&e.path.endsWith("/")&&o.replace(e.path.slice(0,-1))}),(f,m)=>(p(),c("div"))}});typeof t=="function"&&t(u);export{u as default};
