@@ -1225,6 +1225,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
   scroll-margin-top: 5rem;
 }
 
