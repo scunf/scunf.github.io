@@ -1,7 +1,8 @@
-# WUSI321 博客评论 / 登录服务
+# WUSI321 博客评论 / 社区服务
 
-一个只依赖 Python 标准库和 SQLite 的小型评论后端，部署在 Altare 的小服务器上。
-前台是 Valaxy 博客里的 [YunComment.vue](../../components/YunComment.vue) 组件。
+一个只依赖 Python 标准库和 SQLite 的小型社区后端，部署在 Altare 的小服务器上。
+前台是 Valaxy 博客里的 [YunComment.vue](../../components/YunComment.vue) 评论组件，
+以及独立的 [/community 社区页](../../components/CommunityBoard.vue)（发帖区、讨论区、管理员公告区）。
 
 ## 当前部署
 
@@ -9,7 +10,7 @@
 - 应用目录：`/opt/blog-comments`
 - 公网 API：<https://t-5cmvanc2.go.altare.global>（Altare Tunnel，本机 `127.0.0.1:8787`）
 - 进程：tmux session `wusi-blog-comments`（`api` + `tunnel` 两个窗口）
-- 管理员账号：`wusi321`；初始密码保存在服务器 `/root/blog-admin-credentials.txt`
+- 管理员账号：`wusi321`；初始密码保存在服务器 `/root/blog-admin-credentials.txt`（若已用 `manage.py reset-password` 改过密码，以新密码为准）
 
 ## 功能
 
@@ -17,6 +18,8 @@
 - 登录后可评论、回复（回复只保留一层）
 - 评论作者可以删除自己的评论；管理员可以删除任意评论
 - 评论按页面路径存储，列表按时间正序返回
+- 独立社区页 `/community`：发帖区（标题 + 正文）、讨论区（帖子列表、帖子详情、回复）、管理员公告区（公告展示、管理员发布/置顶/删除）
+- 帖子作者 / 回复作者可以删除自己的内容，管理员可以删除任意帖子、回复和公告
 - 内存级限流（登录、注册、评论频率）
 - CORS 只允许 `ALLOWED_ORIGINS` 里的博客来源
 - Token 通过 `Authorization: Bearer <token>` 传递，不使用跨站 Cookie
@@ -94,6 +97,14 @@ chmod 600 .env
 | GET | `/api/comments?path=/posts/xxx` | 评论列表 `{comments, count, path}` |
 | POST | `/api/comments` | `{path, content, parent_id?}`，需要登录 |
 | DELETE | `/api/comments/:id` | 作者或管理员删除（软删除，保留占位） |
+| GET | `/api/community` | 社区首页数据：公告、帖子摘要列表、统计数字 |
+| GET | `/api/community/threads/:id` | 帖子正文 + 回复列表 |
+| POST | `/api/community/threads` | `{title, content}`，需要登录 |
+| DELETE | `/api/community/threads/:id` | 作者或管理员删除帖子（软删除） |
+| POST | `/api/community/threads/:id/replies` | `{content}`，需要登录 |
+| DELETE | `/api/community/replies/:id` | 作者或管理员删除回复（软删除） |
+| POST | `/api/community/announcements` | `{title, content, pinned?}`，仅管理员 |
+| DELETE | `/api/community/announcements/:id` | 仅管理员 |
 
 评论对象结构：
 
@@ -125,7 +136,7 @@ python3 manage.py create-user alice --password 'a-long-password'
 ## 已知边界
 
 - 没有邮箱验证和找回密码；忘记密码由管理员用 `manage.py` 重置。
-- 评论为纯文本显示，不支持 Markdown / 图片 / 表情（避免 XSS）。
+- 评论与社区帖子均为纯文本显示，不支持 Markdown / 图片 / 附件（避免 XSS）。
 - 当前只有内存限流，API 进程重启后计数重置。
 - Altare Sandbox 实例重启后，应用进程不会由平台自动拉起，需要执行 `start.sh`。
 - 生产使用前建议定期备份 `data/blog.db`（SQLite 在线备份或停服务后复制）。

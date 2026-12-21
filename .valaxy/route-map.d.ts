@@ -96,6 +96,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/community/': RouteRecordInfo<
+      '/community/',
+      '/community',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/girls/': RouteRecordInfo<
       '/girls/',
       '/girls',
@@ -439,6 +446,12 @@ declare module 'vue-router/auto-routes' {
     'pages/categories/index.md': {
       routes:
         | '/categories/'
+      views:
+        | never
+    }
+    'pages/community/index.md': {
+      routes:
+        | '/community/'
       views:
         | never
     }

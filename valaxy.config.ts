@@ -42,6 +42,7 @@ export default defineValaxyConfig<UserThemeConfig>({
     { text: 'menu.posts', link: '/posts', icon: 'i-ri-article-line' },
     { text: '作品集', link: '/posts/liucunfu-portfolio', icon: 'i-ri-user-star-line' },
     { text: '项目列表', link: '/project', icon: 'i-ri-gallery-view' },
+    { text: '社区', link: '/community', icon: 'i-ri-chat-3-line' },
     { text: '相册', link: '/albums', icon: 'i-ri-image-line' },
     { text: '友情链接', link: '/links', icon: 'i-ri-link' },
     { text: '老婆列表', link: '/girls', icon: 'i-ri-women-line' },
@@ -66,6 +67,12 @@ export default defineValaxyConfig<UserThemeConfig>({
         url: '/project',
         icon: 'i-ri-gallery-view',
         color: 'orange',
+      },
+      {
+        name: '社区交流',
+        url: '/community',
+        icon: 'i-ri-chat-3-line',
+        color: '#6366f1',
       },
       {
         name: '喜欢的女孩子',
